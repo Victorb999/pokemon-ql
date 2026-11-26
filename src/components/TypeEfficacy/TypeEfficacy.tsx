@@ -3,7 +3,7 @@ import { LabelTypes } from "../LabelType/LabelType"
 interface EfficacyItem {
   damage_factor: number
   target_type_id?: number | null | undefined
-  pokemonV2TypeByTargetTypeId?: {
+  TypeByTargetTypeId?: {
     name: string
   } | null | undefined
 }
@@ -31,7 +31,7 @@ export const TypeEfficacy = ({ efficacy }: TypeEfficacyProps) => {
             advantages.map((item, index) => (
               <LabelTypes
                 key={item.target_type_id || index}
-                name={item.pokemonV2TypeByTargetTypeId?.name || "???"}
+                name={item.TypeByTargetTypeId?.name || "???"}
                 id={item.target_type_id || undefined}
               />
             ))
@@ -50,7 +50,7 @@ export const TypeEfficacy = ({ efficacy }: TypeEfficacyProps) => {
             disadvantages.map((item, index) => (
               <LabelTypes
                 key={item.target_type_id || index}
-                name={item.pokemonV2TypeByTargetTypeId?.name || "???"}
+                name={item.TypeByTargetTypeId?.name || "???"}
                 id={item.target_type_id || undefined}
               />
             ))
@@ -69,7 +69,7 @@ export const TypeEfficacy = ({ efficacy }: TypeEfficacyProps) => {
             {noDamage.map((item, index) => (
               <LabelTypes
                 key={item.target_type_id || index}
-                name={item.pokemonV2TypeByTargetTypeId?.name || "???"}
+                name={item.TypeByTargetTypeId?.name || "???"}
                 id={item.target_type_id || undefined}
               />
             ))}

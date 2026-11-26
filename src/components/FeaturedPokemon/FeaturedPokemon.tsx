@@ -29,8 +29,8 @@ export const FeaturedPokemon = () => {
     if (error || !data) return null
 
     const pokemon = data
-    const sprite = pokemon.pokemon_v2_pokemonsprites[0].sprites.other?.["official-artwork"]?.front_default ||
-        pokemon.pokemon_v2_pokemonsprites[0].sprites.front_default
+    const sprite = pokemon.pokemonsprites[0].sprites.other?.["official-artwork"]?.front_default ||
+        pokemon.pokemonsprites[0].sprites.front_default
 
     return (
         <div className="flex flex-col md:flex-row items-center justify-between p-8 rounded-3xl theme-bg-elevated shadow-2xl overflow-hidden relative group max-w-5xl w-full mx-auto my-8 border border-white/5 transition-all duration-300 hover:border-blue-500/30">
@@ -42,12 +42,12 @@ export const FeaturedPokemon = () => {
                 <span className="text-xs font-bold text-blue-500 uppercase tracking-[0.2em] mb-2 block">Featured Pokémon</span>
                 <h2 className="text-5xl md:text-7xl font-black capitalize mb-4 drop-shadow-sm theme-text tracking-tight">{pokemon.name}</h2>
                 <div className="flex gap-2 mb-6 justify-center md:justify-start">
-                    {pokemon.pokemon_v2_pokemontypes.map((type: any) => (
-                        <LabelTypes key={type.pokemon_v2_type.id} name={type.pokemon_v2_type.name} id={type.pokemon_v2_type.id} />
+                    {pokemon.pokemontypes.map((type: any) => (
+                        <LabelTypes key={type.type.id} name={type.type.name} id={type.type.id} />
                     ))}
                 </div>
                 <p className="text-lg theme-text-muted mb-8 max-w-md line-clamp-3 leading-relaxed">
-                    {pokemon.pokemon_v2_pokemonspecy.pokemon_v2_pokemonspeciesflavortexts[0]?.flavor_text.replace(/\f/g, ' ') || "A mysterious Pokémon waiting to be discovered by a great trainer."}
+                    {pokemon.pokemonspecy.pokemonspeciesflavortexts[0]?.flavor_text.replace(/\f/g, ' ') || "A mysterious Pokémon waiting to be discovered by a great trainer."}
                 </p>
                 <Link
                     href={`/pokemon/${pokemon.id}`}

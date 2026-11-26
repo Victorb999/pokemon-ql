@@ -6,7 +6,7 @@ import { requestListType } from "../../services/requestListType"
 import { TypeList } from "../../types/types"
 
 interface ListTypeProps {
-  data: { pokemon_v2_Type: TypeList[] }
+  data: { Type: TypeList[] }
 }
 
 export const SelectType = () => {
@@ -35,7 +35,7 @@ export const SelectType = () => {
             <option value="" disabled>
               Select a type
             </option>
-            {data.pokemon_v2_type.map((type: TypeList) => (
+            {data.type.map((type: TypeList) => (
               <option key={type.id} value={type.id}>
                 {type.name}
               </option>

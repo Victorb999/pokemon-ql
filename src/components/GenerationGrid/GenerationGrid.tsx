@@ -33,7 +33,7 @@ export const GenerationGrid = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                {data.pokemon_v2_generation.map((generation: any) => (
+                {data.generation.map((generation: any) => (
                     <Link
                         key={generation.id}
                         href={`/generation/${generation.id}`}

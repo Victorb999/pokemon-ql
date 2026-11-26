@@ -25,9 +25,9 @@ export default function Page({ params }: PageProps) {
   }
 
   if (data) {
-    const sprites = data.pokemon_v2_pokemonsprites?.[0]?.sprites
-    const species = data.pokemon_v2_pokemonspecy
-    const types = data.pokemon_v2_pokemontypes
+    const sprites = data.pokemonsprites?.[0]?.sprites
+    const species = data.pokemonspecy
+    const types = data.pokemontypes
 
     return (
       <div className="flex flex-col items-center gap-4">
@@ -53,38 +53,38 @@ export default function Page({ params }: PageProps) {
           }
           name={data.name}
           title={
-            species?.pokemon_v2_pokemonspeciesnames?.[0]?.genus || "Pokemon"
+            species?.pokemonspeciesnames?.[0]?.genus || "Pokemon"
           }
-          generation={species?.pokemon_v2_generation?.name || "Unknown"}
+          generation={species?.generation?.name || "Unknown"}
           description={
-            species?.pokemon_v2_pokemonspeciesflavortexts?.[0]?.flavor_text ||
+            species?.pokemonspeciesflavortexts?.[0]?.flavor_text ||
             "No description available."
           }
-          evolutions={species?.pokemon_v2_pokemonevolutions || []}
-          shape={species?.pokemon_v2_pokemonshape?.name || "Unknown"}
+          evolutions={species?.pokemonevolutions || []}
+          shape={species?.pokemonshape?.name || "Unknown"}
           isBaby={species?.is_baby}
           isMythical={species?.is_mythical}
           isLegendary={species?.is_legendary}
           types={types || []}
-          generationId={species?.pokemon_v2_generation?.id || 0}
-          stats={data.pokemon_v2_pokemonstats || []}
-          abilities={data.pokemon_v2_pokemonabilities || []}
+          generationId={species?.generation?.id || 0}
+          stats={data.pokemonstats || []}
+          abilities={data.pokemonabilities || []}
         />
 
-        {species?.pokemon_v2_pokemons?.length > 1 && (
-          <PokemonForms forms={species.pokemon_v2_pokemons} />
+        {species?.pokemons?.length > 1 && (
+          <PokemonForms forms={species.pokemons} />
         )}
 
-        {species?.pokemon_v2_evolutionchain?.pokemon_v2_pokemonspecies?.length > 1 && (
+        {species?.evolutionchain?.pokemonspecies?.length > 1 && (
           <PokemonFormsEvolutions
-            evolutions={species.pokemon_v2_evolutionchain}
+            evolutions={species.evolutionchain}
           />
         )}
 
         {types?.[0] && (
           <PokemonMoves
-            moves={data.pokemon_v2_pokemonmoves || []}
-            color={types[0].pokemon_v2_type.name}
+            moves={data.pokemonmoves || []}
+            color={types[0].type.name}
           />
         )}
       </div>

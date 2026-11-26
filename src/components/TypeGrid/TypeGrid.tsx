@@ -14,7 +14,7 @@ export const TypeGrid = () => {
     if (error || !data) return null
 
     // Filter out unknown and shadow if they are empty or not relevant (usually id 10001, 10002)
-    const types = data.pokemon_v2_type.filter((t: any) => t.id < 1000)
+    const types = data.type.filter((t: any) => t.id < 1000)
 
     return (
         <section className="max-w-5xl w-full mx-auto my-12 px-4">

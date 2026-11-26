@@ -8,7 +8,7 @@ import { SelectGeneration } from "../../../components/SelectGeneration/SelectGen
 import { ListPokemon } from "../../../containers/ListPokemon/ListPokemon"
 import { LoadingPokemon } from "../../../components/LoadingPokemon/LoadingPokemon"
 import { useEffect } from "react"
-//https://beta.pokeapi.co/graphql/console/
+//https://graphql.pokeapi.co/v1beta2/console
 
 interface PageProps {
   params: { id: string }
@@ -41,7 +41,7 @@ export default function Page({ params }: PageProps) {
     }
     if (generationId !== "" && data) {
       return (
-        <ListPokemon data={data as { pokemon_v2_pokemon: PokemonList[] }} />
+        <ListPokemon data={data as { pokemon: PokemonList[] }} />
       )
     }
     return null

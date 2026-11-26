@@ -56,7 +56,7 @@ export const PokemonRadarChart = ({ stats, color }: PokemonRadarChartProps) => {
     const [theme] = useAtom(themeAtom)
 
     const chartData = stats.map((stat) => ({
-        subject: formatStatName(stat.pokemon_v2_stat.name),
+        subject: formatStatName(stat.stat.name),
         value: stat.base_stat,
         fullMark: 250,
     }))

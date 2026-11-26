@@ -1,11 +1,11 @@
 import { GraphQLClient } from "graphql-request"
 import { graphql } from "../gql"
 
-const client = new GraphQLClient("https://beta.pokeapi.co/graphql/v1beta")
+const client = new GraphQLClient("https://graphql.pokeapi.co/v1beta2")
 
 const listPokemonPerTypeQuery = graphql(`
   query listPokemonPerTypeQuery {
-    pokemon_v2_type {
+    type {
       id
       name
     }

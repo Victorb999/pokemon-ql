@@ -1,11 +1,11 @@
 import { GraphQLClient } from "graphql-request"
 import { graphql } from "../gql"
 
-const client = new GraphQLClient("https://beta.pokeapi.co/graphql/v1beta")
+const client = new GraphQLClient("https://graphql.pokeapi.co/v1beta2")
 
 const listPokemonPerGenerationQuery = graphql(`
   query listPokemonPerGenerationQuery {
-    pokemon_v2_generation {
+    generation {
       id
       name
     }

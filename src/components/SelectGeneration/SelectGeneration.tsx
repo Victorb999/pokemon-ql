@@ -6,7 +6,7 @@ import { requestListGeneration } from "../../services/requestListGeneration"
 import { GenerationList } from "../../types/types"
 
 interface ListGenerationProps {
-  data: { pokemon_v2_generation: GenerationList[] }
+  data: { generation: GenerationList[] }
 }
 
 export const SelectGeneration = () => {
@@ -35,7 +35,7 @@ export const SelectGeneration = () => {
             <option value="" disabled>
               Select a generation
             </option>
-            {data.pokemon_v2_generation.map((generation: GenerationList) => (
+            {data.generation.map((generation: GenerationList) => (
               <option key={generation.id} value={generation.id}>
                 {generation.name}
               </option>

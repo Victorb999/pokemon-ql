@@ -51,7 +51,7 @@ export const PokemonPerfil = ({
       justify-center items-center
       border-2 border-yellow-700  hover:border-amber-200 hover:shadow-lg
       p-4 gap-2 w-[90%] lg:w-[70%] xl:w-[60%] 2xl:w-[46%]
-      type-${types[0].pokemon_v2_type.name}
+      type-${types[0].type.name}
       pattern-negative`}
     >
       <div className="flex items-center justify-center">
@@ -105,11 +105,11 @@ export const PokemonPerfil = ({
         )}
 
         {activeTab === "stats" && (
-          <PokemonStats stats={stats} color={types[0].pokemon_v2_type.name} />
+          <PokemonStats stats={stats} color={types[0].type.name} />
         )}
 
         {activeTab === "radar" && (
-          <PokemonRadarChart stats={stats} color={types[0].pokemon_v2_type.name} />
+          <PokemonRadarChart stats={stats} color={types[0].type.name} />
         )}
       </div>
     </div>

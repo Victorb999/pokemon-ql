@@ -50,7 +50,7 @@ export const PokemonAbout = ({
             <div key={evolution.id}>
               <span className="font-bold">Evolution:</span>
               <span className="text-md">
-                {evolution.pokemon_v2_evolutiontrigger.name}{" "}
+                {evolution.evolutiontrigger.name}{" "}
                 {evolution.min_level}
               </span>
             </div>
@@ -67,7 +67,7 @@ export const PokemonAbout = ({
         <span className="font-bold">Type:</span>
         <div className="flex gap-2 mt-2">
           {types.map((type) => (
-            <LabelTypes key={type.id} name={type.pokemon_v2_type.name} id={type.pokemon_v2_type.id} />
+            <LabelTypes key={type.id} name={type.type.name} id={type.type.id} />
           ))}
         </div>
       </div>
@@ -78,12 +78,12 @@ export const PokemonAbout = ({
           {abilities.map((ability) => (
             <div key={ability.id} className="flex flex-col group relative">
               <span className={`text-sm font-bold uppercase px-2 py-1 rounded theme-bg-elevated border theme-border ${ability.is_hidden ? 'italic opacity-80' : ''}`}>
-                {ability.pokemon_v2_ability.name.replace(/-/g, ' ')}
+                {ability.ability.name.replace(/-/g, ' ')}
                 {ability.is_hidden && <span className="ml-1 text-[10px] opacity-60">(Hidden)</span>}
               </span>
-              {ability.pokemon_v2_ability.pokemon_v2_abilityflavortexts[0] && (
+              {ability.ability.abilityflavortexts[0] && (
                 <div className="absolute bottom-full left-0 mb-2 w-48 p-2 rounded bg-stone-800 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 shadow-xl border border-stone-700">
-                  {ability.pokemon_v2_ability.pokemon_v2_abilityflavortexts[0].flavor_text.replace(/\f/g, ' ')}
+                  {ability.ability.abilityflavortexts[0].flavor_text.replace(/\f/g, ' ')}
                 </div>
               )}
             </div>

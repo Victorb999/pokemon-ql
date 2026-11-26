@@ -1,47 +1,47 @@
 import { GraphQLClient } from "graphql-request"
 import { graphql } from "../gql"
 
-const client = new GraphQLClient("https://beta.pokeapi.co/graphql/v1beta")
+const client = new GraphQLClient("https://graphql.pokeapi.co/v1beta2")
 
 const pokemonQuery = graphql(`
   query getPokemonQuery($id: Int!) {
-    pokemon_v2_pokemon(where: { id: { _eq: $id } }) {
+    pokemon(where: { id: { _eq: $id } }) {
       id
       name
       height
       base_experience
-      pokemon_v2_pokemonabilities {
+      pokemonabilities {
         id
         is_hidden
         ability_id
-        pokemon_v2_ability {
+        ability {
           name
-          pokemon_v2_abilityflavortexts(where: { language_id: { _eq: 9 } }, limit: 1) {
+          abilityflavortexts(where: { language_id: { _eq: 9 } }, limit: 1) {
             flavor_text
           }
         }
       }
-      pokemon_v2_pokemonmoves(distinct_on: move_id) {
+      pokemonmoves(distinct_on: move_id) {
         move_id
-        pokemon_v2_move {
+        move {
           accuracy
           move_damage_class_id
           name
           power
           pp
-          pokemon_v2_type {
+          type {
             id
             name
           }
-          pokemon_v2_movedamageclass {
+          movedamageclass {
             name
           }
-          pokemon_v2_moveflavortexts(where: { language_id: { _eq: 9 } }, limit: 1) {
+          moveflavortexts(where: { language_id: { _eq: 9 } }, limit: 1) {
             flavor_text
           }
         }
       }
-      pokemon_v2_pokemonspecy {
+      pokemonspecy {
         base_happiness
         capture_rate
         evolution_chain_id
@@ -51,7 +51,7 @@ const pokemonQuery = graphql(`
         is_mythical
         name
         id
-        pokemon_v2_pokemonspeciesflavortexts(
+        pokemonspeciesflavortexts(
           limit: 1
           where: { language_id: { _eq: 9 } }
         ) {
@@ -59,51 +59,51 @@ const pokemonQuery = graphql(`
           id
           language_id
         }
-        pokemon_v2_pokemonspeciesnames(where: { language_id: { _eq: 9 } }) {
+        pokemonspeciesnames(where: { language_id: { _eq: 9 } }) {
           genus
           name
           language_id
         }
-        pokemon_v2_pokemonevolutions {
+        pokemonevolutions {
           min_level
           id
-          pokemon_v2_evolutiontrigger {
+          evolutiontrigger {
             name
           }
         }
-        pokemon_v2_generation {
+        generation {
           name
           id
         }
-        pokemon_v2_pokemonshape {
+        pokemonshape {
           name
         }
-        pokemon_v2_evolutionchain {
+        evolutionchain {
           id
-          pokemon_v2_pokemonspecies {
+          pokemonspecies {
             id
             name
             is_baby
             is_legendary
             is_mythical
-            pokemon_v2_pokemons {
-              pokemon_v2_pokemonsprites {
+            pokemons {
+              pokemonsprites {
                 sprites
               }
-              pokemon_v2_pokemontypes {
-                pokemon_v2_type {
+              pokemontypes {
+                type {
                   id
                   name
                 }
               }
             }
-            pokemon_v2_evolutionchain {
+            evolutionchain {
               id
             }
           }
         }
-        pokemon_v2_pokemons {
-          pokemon_v2_pokemonforms {
+        pokemons {
+          pokemonforms {
             form_name
             id
             name
@@ -111,12 +111,12 @@ const pokemonQuery = graphql(`
             is_default
             is_battle_only
             pokemon_id
-            pokemon_v2_pokemon {
-              pokemon_v2_pokemonsprites {
+            pokemon {
+              pokemonsprites {
                 sprites
               }
-              pokemon_v2_pokemontypes {
-                pokemon_v2_type {
+              pokemontypes {
+                type {
                   id
                   name
                 }
@@ -125,27 +125,27 @@ const pokemonQuery = graphql(`
           }
         }
       }
-      pokemon_v2_pokemonsprites {
+      pokemonsprites {
         sprites
       }
-      pokemon_v2_pokemonstats {
+      pokemonstats {
         id
-        pokemon_v2_stat {
+        stat {
           name
           id
         }
       }
-      pokemon_v2_pokemontypes {
+      pokemontypes {
         id
-        pokemon_v2_type {
+        type {
           id
           name
         }
       }
-      pokemon_v2_pokemonstats {
+      pokemonstats {
         base_stat
         id
-        pokemon_v2_stat {
+        stat {
           name
           id
         }
@@ -163,8 +163,8 @@ export const requestPokemon = async (id: string) => {
 
   const result = await client.request(pokemonQuery, { id: parsedId })
 
-  if (result.pokemon_v2_pokemon.length === 0) {
+  if (result.pokemon.length === 0) {
     throw new Error("Ops, something went wrong. Try again later.")
   }
-  return result.pokemon_v2_pokemon[0] as any
+  return result.pokemon[0] as any
 }

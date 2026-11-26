@@ -13,7 +13,7 @@ export const PokemonStats = ({ stats, color }: PokemonStatsProps) => {
         {stats.map((stat) => (
           <div key={stat.id} className="flex flex-col">
             <div className="flex justify-between text-sm uppercase font-bold ">
-              <span>{stat.pokemon_v2_stat.name}</span>
+              <span>{stat.stat.name}</span>
               <span>{stat.base_stat}</span>
             </div>
             <div className="w-full theme-bg-muted rounded-full h-2.5">
