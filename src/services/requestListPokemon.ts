@@ -99,3 +99,28 @@ export const requestPokemonListPerType = async (id: string) => {
   }
   return result
 }
+
+const listPokemonByIdsQuery = graphql(`
+  query pokemonListByIdsQuery($ids: [Int!]!) {
+    pokemon(where: { id: { _in: $ids } }) {
+      id
+      name
+      pokemontypes {
+        type {
+          name
+          id
+        }
+      }
+      pokemonsprites {
+        sprites
+      }
+    }
+  }
+`)
+
+export const requestPokemonListByIds = async (ids: number[]) => {
+  const result = await client.request(listPokemonByIdsQuery, {
+    ids: Array.from(new Set(ids)),
+  })
+  return result
+}

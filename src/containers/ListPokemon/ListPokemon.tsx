@@ -11,9 +11,9 @@ interface ListPokemonProps {
 export const ListPokemon = ({ data }: ListPokemonProps) => {
   return (
     <div className="flex flex-wrap gap-2 justify-center">
-      {data.pokemon.map((pokemon: PokemonList) => (
+      {data.pokemon.map((pokemon: PokemonList, index) => (
         <div
-          key={pokemon.id}
+          key={`${pokemon.id}-${index}`}
           className={`flex flex-col items-center
             type-${pokemon.pokemontypes?.[0]?.type.name || 'normal'}
             border-2 border-yellow-700 p-4 w-[128px] gap-2
