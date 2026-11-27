@@ -126,6 +126,19 @@ export const trainers: Trainer[] = [
       { label: "Diamond / Pearl (Champion)", pokemonIds: [442, 407, 423, 448, 350, 445] },
     ],
   },
+  {
+    id: "leon",
+    name: "Leon",
+    title: "Galar Champion",
+    region: "Galar",
+    sprite: "leon-tower",
+    // Sword / Shield Champion Cup: two Pokémon change with the player's starter.
+    teams: [
+      { label: "Sword / Shield (Champion, if you chose Grookey)", pokemonIds: [681, 887, 612, 537, 815, 6] },
+      { label: "Sword / Shield (Champion, if you chose Scorbunny)", pokemonIds: [681, 887, 612, 866, 818, 6] },
+      { label: "Sword / Shield (Champion, if you chose Sobble)", pokemonIds: [681, 887, 612, 464, 812, 6] },
+    ],
+  },
 ]
 
 // Static sprite URL so the list page needs no API call.
